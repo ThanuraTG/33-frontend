@@ -1,0 +1,598 @@
+.login-page { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; max-width: 1200px; margin: auto; min-height: 100vh; padding: 64px 40px; align-items: center; color: #254d33; }
+.login-intro { width: 100%; max-width: 520px; }
+.login-brand { display: block; margin-bottom: 52px; font-size: 2rem; font-weight: 800; letter-spacing: -.08em; }
+.login-brand > span { margin-left: 8px; font-weight: 400; }
+.login-intro h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1.12; letter-spacing: -.06em; margin: 16px 0 24px; }
+.login-intro > p:not(.panel-kicker) { color: #62786a; line-height: 1.8; max-width: 390px; }
+.login-steps { display: grid; gap: 15px; padding-left: 20px; margin-top: 32px; color: #466651; }
+.login-card { width: 100%; max-width: 440px; padding: 36px; border: 1px solid #dce7de; border-radius: 24px; background: #fff; box-shadow: 0 16px 60px #173d2810; }
+.login-card h2 { margin: 0; font-size: 1.7rem; letter-spacing: -.04em; }
+.login-card > p { line-height: 1.7; color: #657a6c; }
+.login-card fieldset { display: grid; gap: 20px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.login-card .primary-button { margin-top: 4px; background: #226d47; border-radius: 999px; color: #fff; }
+.login-error { color: #a33b37; font-size: .85rem; line-height: 1.6; }
+.login-error button { margin-top: 10px; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+.billing-flow { display: grid; gap: 22px; min-width: 0; }
+.billing-flow-steps { display: flex; flex-wrap: wrap; gap: 14px 30px; padding: 6px 2px; color: #476951; font-size: .85rem; }
+.billing-flow-steps > span { display: flex; align-items: center; gap: 10px; }
+.billing-flow-steps b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e5f0e8; color: #276442; font-size: .75rem; }
+.bill-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.bill-fieldset:disabled input { color: #5e7565; background: #f5f8f5; }
+.bill-amount-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.selection-count { padding: 8px 14px; border-radius: 99px; background: #eaf3ec; color: #326246; white-space: nowrap; font-size: .8rem; }
+.selection-actions { display: flex; gap: 10px; margin-bottom: 16px; }
+.resident-selection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.resident-choice { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #e1e8e3; border-radius: 12px; cursor: pointer; }
+.resident-choice.is-selected { border-color: #75a587; background: #f0f7f2; }
+.resident-choice input, .send-toggle input { flex: 0 0 18px; width: 18px; height: 18px; accent-color: #226d47; }
+.resident-choice > span { min-width: 0; flex: 1; }
+.resident-choice strong { display: block; font-size: .88rem; overflow-wrap: anywhere; }
+.resident-choice small { display: block; margin-top: 4px; color: #698172; font-size: .75rem; overflow-wrap: anywhere; }
+.resident-choice .former-resident { font-size: .65rem; }
+.meter-details { border-top: 1px solid #e4ece6; padding-top: 18px; }
+.meter-details summary { color: #4e715b; cursor: pointer; font-size: .85rem; }
+.meter-details[open] summary { margin-bottom: 20px; }
+.meter-details > .field { margin-top: 18px; }
+.split-review { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; border-radius: 16px; background: #f1f7f2; }
+.split-review > div > span { color: #53725e; font-size: .8rem; }
+.split-review strong { display: block; margin: 10px 0; color: #205438; font-size: 1.8rem; }
+.split-review strong small { font-size: .8rem; font-weight: 400; }
+.split-review p { color: #607b6a; font-size: .78rem; line-height: 1.7; }
+.share-preview { list-style: none; padding: 0; display: grid; gap: 10px; margin-top: 18px; max-height: 240px; overflow: auto; }
+.share-preview li { display: flex; justify-content: space-between; gap: 15px; color: #496651; font-size: .8rem; }
+.share-preview b { white-space: nowrap; }
+.whatsapp-preview { padding: 20px; border-radius: 14px; background: #e2eee4; }
+.whatsapp-preview > p { color: #304d39; margin-top: 14px; padding: 16px; border-radius: 0 12px 12px; background: #fff; box-shadow: 0 2px 5px #173d2810; line-height: 1.9; }
+.bill-submit-area { display: grid; gap: 16px; }
+.send-toggle { display: flex; align-items: center; gap: 12px; color: #305d40; font-size: .88rem; cursor: pointer; }
+.delivery-note, .bill-lock-note { padding: 13px 16px; border: 1px solid #e7ddba; border-radius: 10px; background: #fffbef; color: #7a642d; font-size: .8rem; line-height: 1.7; }
+.bill-lock-note { margin-bottom: 22px; border-color: #dbe8de; background: #f0f7f2; color: #4c7059; }
+
+/* Auto-fill banner from Monthly Bills */
+.autofill-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  color: #166534;
+  font-size: 0.84rem;
+}
+.autofill-banner-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.autofill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: #22c55e;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.autofill-values {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #15803d;
+}
+.autofill-values strong {
+  color: #14532d;
+}
+.autofill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #86efac;
+  color: #166534;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.autofill-btn:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+
+/* Resident Choice Card Enhancement with Breakdown & Direct Send */
+.resident-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.18s ease;
+}
+.resident-choice.is-selected {
+  border-color: #10b981;
+  background: #f0fdf9;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+}
+.resident-choice-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.resident-choice-finances {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d1fae5;
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+.finances-breakdown {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill-share {
+  color: #065f46;
+  font-weight: 600;
+}
+.pill-arrears {
+  color: #b45309;
+  background: #fef3c7;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.pill-total {
+  color: #047857;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+.resident-direct-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-direct-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #25d366;
+  color: #ffffff;
+  border: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-direct-wa:hover {
+  background: #20ba5a;
+  box-shadow: 0 2px 6px rgba(37, 211, 102, 0.35);
+}
+.btn-direct-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-direct-copy:hover {
+  background: #e2e8f0;
+}
+.btn-direct-copy.is-copied {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+}
+
+/* Individual Notices Table & Action buttons */
+.individual-notices-panel {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+.individual-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.individual-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  border-bottom: 2px solid #e2e8f0;
+  background: #f8fafc;
+}
+.individual-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.82rem;
+  color: #1e293b;
+  vertical-align: middle;
+}
+.action-buttons-cell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.message-panel .delivery-note { margin-bottom: 18px; }
+.table-secondary, .message-error { display: block; margin-top: 6px; font-size: .72rem; line-height: 1.6; }
+.message-error { max-width: 250px; color: #a0443e; }
+.message-body { min-width: 145px; max-width: 340px; font-size: .8rem; }
+.message-body summary { cursor: pointer; color: #2e7250; }
+.message-body p { margin-top: 12px; line-height: 1.8; }
+.whatsapp-message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.whatsapp-message-text strong { display: inline; margin: 0; color: inherit; font-size: inherit; font-weight: 700; }
+.whatsapp-preview > small { display: block; margin-top: 12px; color: #53725e; font-size: .7rem; line-height: 1.7; }
+.workspace .status-pill.sent { color: #3f7752; background: #eaf5ed; }
+.workspace .status-pill.failed, .workspace .status-pill.unknown { color: #a0443e; background: #fff0ed; }
+.workspace .status-pill.sending { color: #526d8b; background: #edf3fa; }
+@media (max-width: 1000px) { .bill-amount-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .split-review { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .login-page { grid-template-columns: 1fr; padding: 28px 18px; gap: 28px; }
+  .login-brand { margin-bottom: 24px; }.login-intro h1 { font-size: 2.5rem; }.login-steps { display: none; }
+  .login-card { max-width: none; padding: 25px; }.login-intro { max-width: none; }
+  .resident-selection, .bill-amount-fields { grid-template-columns: 1fr; }
+  .billing-flow-steps { gap: 12px; font-size: .72rem; }.billing-flow-steps b { width: 22px; height: 22px; }
+  .split-review { padding: 16px; }.message-panel .panel-head { flex-wrap: wrap; }
+}
+
+/* ==========================================================================
+   Auto-fill & Individual WhatsApp Notice Enhancements
+   ========================================================================== */
+
+.autofill-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #f0f7f4;
+  border: 1px solid #cce5d6;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  color: #1e4620;
+  font-size: 0.85rem;
+}
+
+.autofill-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.autofill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2e7d32;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.autofill-btn {
+  background: #ffffff !important;
+  color: #2e7d32 !important;
+  border: 1.5px solid #2e7d32 !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.autofill-btn:hover {
+  background: #2e7d32 !important;
+  color: #ffffff !important;
+}
+
+.autofill-notice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  color: #2e7d32;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+/* Resident Choice Enhancements */
+.resident-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: all 0.18s ease;
+  position: relative;
+}
+
+.resident-choice.is-selected {
+  border-color: #3b82f6;
+  background: #f8faff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+}
+
+.resident-choice-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.resident-choice-finance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.finance-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.finance-pill.share-pill {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.finance-pill.arrears-pill {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.finance-pill.total-pill {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.resident-quick-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  flex-shrink: 0;
+}
+
+.btn-wa-direct {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #25d366;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(37, 211, 102, 0.25);
+}
+
+.btn-wa-direct:hover {
+  background: #1eb855;
+  transform: translateY(-1px);
+}
+
+.btn-wa-direct svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-wa-copy,
+.btn-wa-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-wa-copy:hover,
+.btn-wa-preview:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.btn-wa-copy svg,
+.btn-wa-preview svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Individual Notices Panel */
+.individual-notices-panel {
+  margin-top: 24px;
+  border: 1px solid #eaedf3;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.individual-notices-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.individual-notices-title h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e243a;
+  margin: 0 0 4px 0;
+}
+
+.individual-notices-title p {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.individual-notices-table-wrap {
+  overflow-x: auto;
+}
+
+.individual-notices-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.individual-notices-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.individual-notices-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.individual-notices-table tr:hover td {
+  background: #f8fafc;
+}
+
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Modal Backdrop & Dialog */
+.notice-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.notice-modal-dialog {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.notice-modal-head {
+  padding: 18px 22px;
+  background: #075e54;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notice-modal-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.notice-modal-close {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.notice-modal-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  background: #efeae2; /* WhatsApp chat wallpaper tone */
+}
+
+.notice-modal-footer {
+  padding: 14px 22px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}

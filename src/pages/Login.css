@@ -1,0 +1,368 @@
+/* ==========================================================================
+   33 Room - Emerald & Gold Luxury Theme
+   Uses the new custom background graphic with frosted glass card
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+.emerald-login-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #02120d;
+  background-image: radial-gradient(circle at 50% 50%, #062b21 0%, #010c08 100%);
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #ffffff;
+}
+
+.emerald-login-wrapper *,
+.emerald-login-wrapper *::before,
+.emerald-login-wrapper *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Widescreen Banner Stage (Maintains exact 1024x571 aspect ratio)
+   ========================================================================== */
+
+.emerald-stage {
+  width: 100%;
+  max-width: 1260px;
+  aspect-ratio: 1024 / 571;
+  position: relative;
+  background-image: url('/login-bg-emerald.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(212, 175, 55, 0.25);
+}
+
+/* ==========================================================================
+   Right Card Interactive Overlay
+   Fits exactly into the frosted glass card on the right
+   ========================================================================== */
+
+.emerald-card-overlay {
+  position: absolute;
+  left: 66.5%;
+  top: 15.6%;
+  width: 31.2%;
+  height: 72%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(16px, 2vw, 26px) clamp(16px, 2.5vw, 28px) clamp(16px, 2vw, 26px);
+  z-index: 10;
+}
+
+/* Mobile-only Header (hidden on desktop because it's baked into background) */
+.emerald-mobile-card-header {
+  display: none;
+}
+
+/* Form */
+.emerald-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emerald-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Clean White Input Field Box matching Image 1 & 2 styles */
+.emerald-input-box {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.emerald-input-icon {
+  position: absolute;
+  left: 12px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+.emerald-input-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.emerald-input-field {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px 0 38px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.emerald-input-field.has-eye {
+  padding-right: 38px;
+}
+
+.emerald-input-field::placeholder {
+  color: #9ca3af;
+  font-size: 0.86rem;
+}
+
+.emerald-input-field:hover:not(:disabled) {
+  border-color: #9ca3af;
+}
+
+.emerald-input-field:focus {
+  border-color: #d49a16;
+  box-shadow: 0 0 0 3px rgba(212, 154, 22, 0.25);
+  background-color: #ffffff;
+}
+
+.emerald-input-box:focus-within .emerald-input-icon {
+  color: #d49a16;
+}
+
+.emerald-input-field:disabled {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Password Eye Toggle */
+.emerald-eye-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  padding: 5px;
+  color: #6b7280;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  transition: color 0.15s ease;
+}
+
+.emerald-eye-btn:hover {
+  color: #111827;
+}
+
+.emerald-eye-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Rich Gold Action Button matching the gold "33" in Image */
+.emerald-submit-btn {
+  width: 100%;
+  height: 42px;
+  margin-top: 2px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #d49a16 0%, #b8820c 100%);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(212, 154, 22, 0.4);
+  transition: all 0.2s ease;
+}
+
+.emerald-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(90deg, #e0a51d 0%, #c99011 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 154, 22, 0.5);
+}
+
+.emerald-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.emerald-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.emerald-submit-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Spinner */
+.emerald-btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Divider & Secure Notice matching Image 1 & 2 */
+.emerald-divider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 8px 0 4px 0;
+}
+
+.emerald-divider-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.emerald-divider-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.05em;
+}
+
+.emerald-secure-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.emerald-secure-footer svg {
+  width: 14px;
+  height: 14px;
+  color: #ffb400;
+}
+
+/* Error Alert */
+.emerald-error-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  font-size: 0.76rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.emerald-retry-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(239, 68, 68, 0.35);
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.emerald-retry-btn svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ==========================================================================
+   Responsive Adaptations (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .emerald-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    background-size: cover;
+    background-position: 30% center;
+    border-radius: 16px;
+  }
+
+  .emerald-card-overlay {
+    position: static;
+    width: 100%;
+    height: auto;
+    background: rgba(4, 28, 21, 0.92);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 32px 24px;
+    align-items: center;
+  }
+
+  .emerald-mobile-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .emerald-mobile-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 6px 0 2px 0;
+    letter-spacing: -0.02em;
+  }
+
+  .emerald-mobile-title .gold-33 {
+    color: #ffb400;
+  }
+
+  .emerald-mobile-title .white-room {
+    color: #ffffff;
+  }
+
+  .emerald-mobile-subtitle {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .emerald-form {
+    max-width: 380px;
+  }
+}
